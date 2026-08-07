@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeawaz</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <div class="container">
+      <section class="form-sectoin">
+        <div>
+          <h2 class="user-info__header">
+            <span>اطلاعات کاربری</span>
+            <span style="font-weight: 300">شما</span>
+          </h2>
+        </div>
+        <h3 class="user-info__title">اطلاعات تحویل گیرنده</h3>
+        <div class="user-info">
+          <div class="user-name">
+            <label for="name">نام و نام خانوادگی</label>
+            <input type="text" id="name" />
+          </div>
+          <div class="user-number">
+            <label for="number"> شماره تماس گیرنده</label>
+            <input type="tel" id="number" />
+          </div>
+        </div>
+        <div class="delivery-address__title">
+          <h3 class="delivery-address__text">آدرس تحویل</h3>
+          <span class="delivery-address__icon">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.75 5.75H5.75M5.75 5.75H10.75M5.75 5.75V10.75M5.75 5.75V0.75"
+                stroke="#CC312D"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            انتخاب آدرس
+          </span>
+        </div>
+        <div class="delivery-address">
+          <div>
+            <label for="state">استان</label>
+            <div>
+              <select class="state">
+                <option value=""></option>
+                <option value="">تهران</option>
+                <option value="">اصفهان</option>
+                <option value="">خراسان رضوی</option>
+                <option value="">کردستان</option>
+                <option value="">فارس</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="city">شهر</label>
+            <div>
+              <select class="city">
+                <option value=""></option>
+                <option value="">تهران</option>
+                <option value="">اصفهان</option>
+                <option value="">مشهد</option>
+                <option value="">سنندج</option>
+                <option value="">شیراز</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="plaqe">پلاک</label>
+            <input type="number" id="plaqe" />
+          </div>
+          <div>
+            <label for="postalcode">کدپستی</label>
+            <input type="text" id="postalcode" />
+          </div>
+          <div style="grid-column: 1 / 3">
+            <label for="address">نشانی پستی</label>
+            <textarea id="address"></textarea>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="delivery-method__title">
+          <span style="font-weight: 600; font-size: 2rem">
+            <span style="font-size: 1.8rem; font-weight: 400">انتخاب</span>
+            نحوه ارسال
+          </span>
+          <span class="delivery-method__text">3 محصول در سبد خرید</span>
+        </div>
+        <div class="delivery-method">
+          <div class="tipax-delivery">
+            <div class="tipax-delivery__text">
+              <input class="check-icon" type="checkbox" />
+              <span>تیپاکس با بیمه (1 تا 3 روز کاری)</span>
+            </div>
+            <span>45,000 تومان</span>
+          </div>
+          <div class="standard-delivery">
+            <div class="standard-delivery__text">
+              <input class="check-icon" type="checkbox" />
+              <span>پست پیشتاز (2 تا 5 روز کاری)</span>
+            </div>
+            <span>80,000 تومان</span>
+          </div>
+        </div>
+      </section>
+      <section class="purchase-part">
+        <div class="purchase-info">
+          <div class="purchase-info__header">
+            اطلاعات
+            <span style="font-weight: 300">خرید</span>
+          </div>
+          <div class="purchase-list">
+            <ul>
+              <li class="purchase-item">
+                <div class="purchase-item-container">
+                  <div class="product-img">
+                    <img src="/assets/Image/image1.png" alt="" />
+                  </div>
+                  <div class="product-info">
+                    <div style="display: flex; justify-content: space-between">
+                      <div class="purchase-item-title">
+                        Hugo Just Different <br />
+                        هوگو بوس جاست دیفرنت
+                      </div>
+                      <div class="purchase-item-volume">
+                        100
+                        <span style="font-weight: 400; color: #606060"
+                          >میل</span
+                        >
+                      </div>
+                    </div>
+                    <div class="product-quantity-container">
+                      <div class="product-price">
+                        1,550,000
+                        <span style="font-weight: 400; font-size: 1rem"
+                          >تومان</span
+                        >
+                      </div>
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: center;
+                          align-items: center;
+                          gap: 0.5rem;
+                        "
+                      >
+                        <div class="increase-quantity-icon">
+                          <svg
+                            width="10"
+                            height="10"
+                            viewBox="0 0 10 10"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M0.600006 4.59998H4.60001M4.60001 4.59998H8.60001M4.60001 4.59998V8.59998M4.60001 4.59998V0.599976"
+                              stroke="#1A1814"
+                              stroke-width="1.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M0.600006 4.59998H4.60001M4.60001 4.59998H8.60001M4.60001 4.59998V8.59998M4.60001 4.59998V0.599976"
+                              stroke="black"
+                              stroke-opacity="0.2"
+                              stroke-width="1.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <div class="quantity-value">2</div>
+                        <div class="decrease-quantity-icon">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 18 18"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              clip-rule="evenodd"
+                              d="M8.54182 0C7.16619 0 5.93149 0.901026 5.53369 2.22704L5.51645 2.28449C4.19809 2.43154 2.88783 2.675 1.59627 3.01488L0.466095 3.3123C0.132282 3.40014 -0.0671137 3.74197 0.0207317 4.07578C0.108577 4.40959 0.450399 4.60899 0.784212 4.52114L1.91439 4.22373C6.25872 3.08048 10.8249 3.08048 15.1692 4.22373L16.2994 4.52114C16.6332 4.60899 16.9751 4.40959 17.0629 4.07578C17.1508 3.74197 16.9514 3.40014 16.6175 3.3123L15.4874 3.01488C14.1958 2.675 12.8855 2.43154 11.5672 2.28449L11.55 2.22704C11.1521 0.901026 9.91745 0 8.54182 0ZM10.1658 2.16465C9.83074 1.60903 9.21601 1.25 8.54182 1.25C7.86763 1.25 7.2529 1.60903 6.91783 2.16465C7.99952 2.10017 9.08412 2.10017 10.1658 2.16465Z"
+                              fill="#CC312D"
+                            />
+                            <path
+                              d="M1.79744 4.96335C2.13994 4.92043 2.45238 5.16328 2.4953 5.50578L3.60986 14.4C3.72741 15.338 4.52493 16.0418 5.47031 16.0418H11.6133C12.5587 16.0418 13.3562 15.338 13.4738 14.4L14.5883 5.50578C14.6313 5.16328 14.9437 4.92043 15.2862 4.96335C15.6287 5.00627 15.8716 5.31871 15.8286 5.66121L14.7141 14.5554C14.5182 16.1188 13.189 17.2918 11.6133 17.2918H5.47031C3.89467 17.2918 2.56548 16.1188 2.36956 14.5554L1.255 5.66121C1.21208 5.31871 1.45494 5.00627 1.79744 4.96335Z"
+                              fill="#CC312D"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="purchase-item">
+                <div class="purchase-item-container">
+                  <div class="product-img">
+                    <img src="/assets/Image/image2.png" alt="" />
+                  </div>
+                  <div class="product-info">
+                    <div style="display: flex; justify-content: space-between">
+                      <div class="purchase-item-title">
+                        Hugo Just Different <br />
+                        هوگو بوس جاست دیفرنت
+                      </div>
+                      <div class="purchase-item-volume">
+                        100
+                        <span style="font-weight: 400; color: #606060"
+                          >میل</span
+                        >
+                      </div>
+                    </div>
+                    <div class="product-quantity-container">
+                      <div class="product-price">
+                        1,550,000
+                        <span style="font-weight: 400; font-size: 1rem"
+                          >تومان</span
+                        >
+                      </div>
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: center;
+                          align-items: center;
+                          gap: 0.5rem;
+                        "
+                      >
+                        <div class="increase-quantity-icon">
+                          <svg
+                            width="10"
+                            height="10"
+                            viewBox="0 0 10 10"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M0.600006 4.59998H4.60001M4.60001 4.59998H8.60001M4.60001 4.59998V8.59998M4.60001 4.59998V0.599976"
+                              stroke="#1A1814"
+                              stroke-width="1.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M0.600006 4.59998H4.60001M4.60001 4.59998H8.60001M4.60001 4.59998V8.59998M4.60001 4.59998V0.599976"
+                              stroke="black"
+                              stroke-opacity="0.2"
+                              stroke-width="1.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <div class="quantity-value">2</div>
+                        <div class="decrease-quantity-icon">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 18 18"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              clip-rule="evenodd"
+                              d="M8.54182 0C7.16619 0 5.93149 0.901026 5.53369 2.22704L5.51645 2.28449C4.19809 2.43154 2.88783 2.675 1.59627 3.01488L0.466095 3.3123C0.132282 3.40014 -0.0671137 3.74197 0.0207317 4.07578C0.108577 4.40959 0.450399 4.60899 0.784212 4.52114L1.91439 4.22373C6.25872 3.08048 10.8249 3.08048 15.1692 4.22373L16.2994 4.52114C16.6332 4.60899 16.9751 4.40959 17.0629 4.07578C17.1508 3.74197 16.9514 3.40014 16.6175 3.3123L15.4874 3.01488C14.1958 2.675 12.8855 2.43154 11.5672 2.28449L11.55 2.22704C11.1521 0.901026 9.91745 0 8.54182 0ZM10.1658 2.16465C9.83074 1.60903 9.21601 1.25 8.54182 1.25C7.86763 1.25 7.2529 1.60903 6.91783 2.16465C7.99952 2.10017 9.08412 2.10017 10.1658 2.16465Z"
+                              fill="#CC312D"
+                            />
+                            <path
+                              d="M1.79744 4.96335C2.13994 4.92043 2.45238 5.16328 2.4953 5.50578L3.60986 14.4C3.72741 15.338 4.52493 16.0418 5.47031 16.0418H11.6133C12.5587 16.0418 13.3562 15.338 13.4738 14.4L14.5883 5.50578C14.6313 5.16328 14.9437 4.92043 15.2862 4.96335C15.6287 5.00627 15.8716 5.31871 15.8286 5.66121L14.7141 14.5554C14.5182 16.1188 13.189 17.2918 11.6133 17.2918H5.47031C3.89467 17.2918 2.56548 16.1188 2.36956 14.5554L1.255 5.66121C1.21208 5.31871 1.45494 5.00627 1.79744 4.96335Z"
+                              fill="#CC312D"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="purchase-item">
+                <div class="purchase-item-container">
+                  <div class="product-img">
+                    <img src="/assets/Image/image3.png" alt="" />
+                  </div>
+                  <div class="product-info">
+                    <div style="display: flex; justify-content: space-between">
+                      <div class="purchase-item-title">
+                        Hugo Just Different <br />
+                        هوگو بوس جاست دیفرنت
+                      </div>
+                      <div class="purchase-item-volume">
+                        100
+                        <span style="font-weight: 400; color: #606060"
+                          >میل</span
+                        >
+                      </div>
+                    </div>
+                    <div class="product-quantity-container">
+                      <div class="product-price">
+                        1,550,000
+                        <span style="font-weight: 400; font-size: 1rem"
+                          >تومان</span
+                        >
+                      </div>
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: center;
+                          align-items: center;
+                          gap: 0.5rem;
+                        "
+                      >
+                        <div class="increase-quantity-icon">
+                          <svg
+                            width="10"
+                            height="10"
+                            viewBox="0 0 10 10"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M0.600006 4.59998H4.60001M4.60001 4.59998H8.60001M4.60001 4.59998V8.59998M4.60001 4.59998V0.599976"
+                              stroke="#1A1814"
+                              stroke-width="1.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M0.600006 4.59998H4.60001M4.60001 4.59998H8.60001M4.60001 4.59998V8.59998M4.60001 4.59998V0.599976"
+                              stroke="black"
+                              stroke-opacity="0.2"
+                              stroke-width="1.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <div class="quantity-value">2</div>
+                        <div class="decrease-quantity-icon">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 18 18"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              clip-rule="evenodd"
+                              d="M8.54182 0C7.16619 0 5.93149 0.901026 5.53369 2.22704L5.51645 2.28449C4.19809 2.43154 2.88783 2.675 1.59627 3.01488L0.466095 3.3123C0.132282 3.40014 -0.0671137 3.74197 0.0207317 4.07578C0.108577 4.40959 0.450399 4.60899 0.784212 4.52114L1.91439 4.22373C6.25872 3.08048 10.8249 3.08048 15.1692 4.22373L16.2994 4.52114C16.6332 4.60899 16.9751 4.40959 17.0629 4.07578C17.1508 3.74197 16.9514 3.40014 16.6175 3.3123L15.4874 3.01488C14.1958 2.675 12.8855 2.43154 11.5672 2.28449L11.55 2.22704C11.1521 0.901026 9.91745 0 8.54182 0ZM10.1658 2.16465C9.83074 1.60903 9.21601 1.25 8.54182 1.25C7.86763 1.25 7.2529 1.60903 6.91783 2.16465C7.99952 2.10017 9.08412 2.10017 10.1658 2.16465Z"
+                              fill="#CC312D"
+                            />
+                            <path
+                              d="M1.79744 4.96335C2.13994 4.92043 2.45238 5.16328 2.4953 5.50578L3.60986 14.4C3.72741 15.338 4.52493 16.0418 5.47031 16.0418H11.6133C12.5587 16.0418 13.3562 15.338 13.4738 14.4L14.5883 5.50578C14.6313 5.16328 14.9437 4.92043 15.2862 4.96335C15.6287 5.00627 15.8716 5.31871 15.8286 5.66121L14.7141 14.5554C14.5182 16.1188 13.189 17.2918 11.6133 17.2918H5.47031C3.89467 17.2918 2.56548 16.1188 2.36956 14.5554L1.255 5.66121C1.21208 5.31871 1.45494 5.00627 1.79744 4.96335Z"
+                              fill="#CC312D"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="purchase-summery">
+            <div class="purchase__detail">
+              <div class="purchase-summary-row">
+                <div class="label">خرید شما:</div>
+                <div class="amount">
+                  1,450,000 <span style="font-size: 1.2rem">تومان</span>
+                </div>
+              </div>
+              <div class="shipping-cost-row">
+                <div class="label">هزینه ارسال :</div>
+                <div class="amount">
+                  0 <span style="font-size: 1.2rem">تومان</span>
+                </div>
+              </div>
+            </div>
+            <div class="purchase__total-price">
+              <div class="total-price-label">مبلغ قابل پرداخت:</div>
+              <div class="total-price-amount">
+                8,450,000
+                <span style="font-size: 1.2rem">تومان</span>
+              </div>
+            </div>
+          </div>
+          <div class="purchase-gate">
+            <div class="purchase-gate-icon">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 28 28"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.4868 2.39424C12.7596 1.71947 13.42 1.278 14.1486 1.278H25.6412C26.6246 1.27082 27.425 2.06403 27.4286 3.04747C27.4286 3.27718 27.3855 3.5033 27.303 3.71506L18.5023 25.5589C18.2295 26.2372 17.5691 26.6787 16.8405 26.6751H5.34793C4.36449 26.6787 3.56411 25.8891 3.56052 24.9056C3.56052 24.6759 3.60359 24.4498 3.68614 24.238L12.4868 2.39424Z"
+                  fill="url(#paint0_linear_18894_894)"
+                />
+                <path
+                  d="M7.61988 16.5176C11.83 16.5176 15.2397 13.1043 15.2397 8.8978C15.2397 4.69127 11.83 1.27795 7.61988 1.27795C3.40976 1.27795 3.05176e-05 4.69127 3.05176e-05 8.8978C3.05176e-05 13.1079 3.40976 16.5176 7.61988 16.5176Z"
+                  fill="#0A33FF"
+                />
+                <path
+                  d="M15.2397 8.89773C15.2397 13.1078 11.8192 16.5212 7.60912 16.5176C7.34352 16.5176 7.07792 16.5032 6.81232 16.4745L12.293 2.87866C14.1558 4.32152 15.2433 6.54322 15.2397 8.89773Z"
+                  fill="url(#paint1_linear_18894_894)"
+                />
+                <defs>
+                  <linearGradient
+                    id="paint0_linear_18894_894"
+                    x1="20.279"
+                    y1="1.29954"
+                    x2="10.6815"
+                    y2="26.7325"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#FFD60A" />
+                    <stop offset="1" stop-color="#F5BE09" />
+                  </linearGradient>
+                  <linearGradient
+                    id="paint1_linear_18894_894"
+                    x1="14.8377"
+                    y1="3.93029"
+                    x2="9.39294"
+                    y2="17.4938"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#051A80" />
+                    <stop offset="1" stop-color="#0A33FF" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="purchase-gate-text">
+              پرداخت امن با کارت‌های عضو شتاب از طریق
+              <span style="font-weight: 600">درگاه زیبال</span>
+            </div>
+          </div>
+          <div class="purchase-button">
+            <button class="btn">پرداخت و خرید محصول</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
