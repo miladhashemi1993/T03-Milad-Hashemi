@@ -6,8 +6,20 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  outline: 0;
   list-style: none;
+}
+
+/* حلقه‌ی فوکوس سراسری — قبلاً outline: 0 روی * آن را کاملاً حذف می‌کرد */
+:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
 
 /* normalize.css => reset css*/
@@ -20,14 +32,30 @@ html {
 body,
 button,
 input,
+select,
 textarea {
-  font-feature-settings: "ss01";
-  font-family: "Vazir";
+  /* واریانت ارقام فارسی مطابق اسپک فیگما */
+  font-feature-settings:
+    "ss01" 1,
+    "ss02" 1,
+    "ss03" 1,
+    "calt" 0;
+  font-family: var(--font);
 }
 
 body {
   line-height: 1.6;
   font-size: 1.6rem;
+  min-height: 100vh;
+  color: var(--color-text);
+  background-color: var(--color-page-bg);
+  padding: 1.2rem;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 a {
@@ -38,43 +66,100 @@ a {
 :root {
   --color-primary: #f7f7f7;
   --color-border: #ebebeb;
+  --color-border-2: #e6e6e6;
   --color-white: #fff;
+  --color-page-bg: #f2f2f2;
   --color-secondary: #cc312d;
+  --color-secondary-dark: #a82724;
   --color-secondary-light: rgba(229, 48, 63, 0.1);
-  --color-badge-sec: #eae7e7;
+  --color-text: #1a1814;
+  --color-text-2: #606060;
+  --color-text-muted: rgba(20, 20, 20, 0.4);
+  --color-gateway: rgba(235, 184, 17, 0.25);
+
+  --radius-sm: 0.8rem;
+  --radius-md: 1.2rem;
+  --radius-lg: 1.6rem;
+  --radius-xl: 2rem;
+  --radius-pill: 4rem;
+
+  --font: "Vazir", "Vazirmatn", "Tahoma", ui-sans-serif, system-ui, sans-serif;
 }
 
 .container {
   max-width: 1280px;
   width: 100%;
-  min-width: 300px;
+  min-width: 0;
   display: grid;
-
+  gap: 2rem;
   padding: 2rem;
   margin: 0 auto;
-  color: #1a1b14;
+  color: var(--color-text);
+  background-color: var(--color-white);
   border: 1.5px solid var(--color-border);
-  border-radius: 2rem;
+  border-radius: var(--radius-xl);
 }
 
-input {
+/* بدون این، عرض ذاتی input ستون گرید را می‌ترکاند */
+.form-section,
+.delivery-section,
+.purchase-part,
+.user-info > *,
+.delivery-address > *,
+.field {
+  min-width: 0;
+}
+
+input,
+.select {
   background-color: var(--color-primary);
-  border: none;
-  border-radius: 4rem;
+  /* حاشیه‌ی شفاف به‌جای none — با hover چیدمان جابه‌جا نمی‌شود */
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
   padding: 1.4rem 2rem;
   width: 100%;
+  min-width: 0;
   display: block;
   margin-top: 0.6rem;
+  font: inherit;
+  font-size: 1.4rem;
+  color: var(--color-text);
+  text-align: right;
+  transition:
+    border-color 200ms linear,
+    background-color 200ms linear;
 }
 
 input:hover,
-#address:hover,
-.tipax-delivery:hover,
-.standard-delivery:hover,
-.state:hover,
-.city:hover {
-  border: 1px solid var(--color-secondary);
-  transition: all linear 200ms;
+textarea:hover,
+.select:hover,
+.delivery-option:hover {
+  border-color: var(--color-border-2);
+}
+
+input:focus,
+textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  background-color: var(--color-white);
+}
+
+/* سلکت بومی: فلش سیستم حذف و فلش خودمان در سمت چپِ بصری (RTL) */
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  padding-left: 4.4rem;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23606060' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: left 1.6rem center;
+  background-size: 1.8rem 1.8rem;
+}
+
+.select::-ms-expand {
+  display: none;
 }
 
 label {
@@ -82,19 +167,38 @@ label {
   font-weight: 400;
 }
 textarea {
-  resize: none;
+  resize: vertical;
   display: block;
-  border-radius: 2rem;
+  border-radius: var(--radius-lg);
   background-color: var(--color-primary);
-  border: 0;
+  border: 1px solid transparent;
   width: 100%;
-  padding: 1rem 2rem;
+  min-width: 0;
+  min-height: 9.6rem;
+  margin-top: 0.6rem;
+  padding: 1.4rem 2rem;
+  font: inherit;
+  font-size: 1.4rem;
+  color: var(--color-text);
+  text-align: right;
+  line-height: 1.7;
+  transition:
+    border-color 200ms linear,
+    background-color 200ms linear;
 }
 
 .user-info__header {
+  font-size: 2rem;
+  font-weight: 600;
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 2rem;
   margin-bottom: 2rem;
+}
+
+.user-info__header-light,
+.delivery-method__heading-light,
+.purchase-info__header-light {
+  font-weight: 300;
 }
 
 .user-info__title {
@@ -112,32 +216,45 @@ textarea {
   margin: 2rem 0rem;
 }
 .delivery-address__icon {
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 0.3rem;
-  color: #cc312d;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 200ms linear;
 }
-.state,
-.city {
-  background-color: var(--color-primary);
-  border: none;
-  border-radius: 4rem;
-  padding: 1.4rem 2rem;
-  width: 100%;
-  display: block;
-  margin-top: 0.6rem;
-  width: 100%;
-  font-family: "Vazir";
+
+.delivery-address__icon:hover {
+  background-color: var(--color-secondary-light);
+}
+
+.delivery-address__plus {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.delivery-method__heading {
+  font-size: 2rem;
+  font-weight: 600;
 }
 
 .delivery-method__title {
   display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   justify-content: space-between;
   align-items: center;
   margin: 2rem 0;
-  border-bottom: 1px solid #ebebeb;
+  border-bottom: 1px solid var(--color-border);
   padding: 1rem 0;
 }
 .delivery-method__text {
@@ -149,68 +266,81 @@ textarea {
   font-weight: 600;
 }
 
-.tipax-delivery {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: var(--color-primary);
-  border-radius: 4rem;
-  padding: 1.5rem;
-  margin: 1rem 0rem;
-  cursor: pointer;
-}
-.tipax-delivery__text {
-  display: flex;
-  justify-content: start;
-  align-items: center;
-  gap: 1rem;
-}
-input.check-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  margin: 0;
+.delivery-method {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+  margin: 1rem 0;
 }
 
-.standard-delivery {
+/* یک بلوک برای هر دو گزینه؛ حالت انتخاب‌شده با :has() می‌آید */
+.delivery-option {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: var(--color-primary);
-  border-radius: 4rem;
-  padding: 0.5rem;
-  margin: 1rem 0rem;
-  padding: 1.5rem;
-  cursor: pointer;
-}
-.standard-delivery__text {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 1rem;
-}
-.badge--primary {
+  min-width: 0;
   background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition:
+    border-color 200ms linear,
+    background-color 200ms linear;
 }
 
-.badge--secondary {
-  background-color: var(--color-badge-sec);
-  border-color: var(--color-secondary-800);
-  color: var(--color-secondary-800);
+.delivery-option:has(.delivery-option__check:checked) {
+  background-color: var(--color-white);
+  border-color: var(--color-secondary);
+}
+
+/* رادیو پنهان است، پس فوکوس باید روی خودِ کارت دیده شود */
+.delivery-option:has(.delivery-option__check:focus-visible) {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.delivery-option__check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.delivery-option__icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+  color: var(--color-text-2);
+}
+
+.delivery-option:has(.delivery-option__check:checked) .delivery-option__icon {
+  color: var(--color-secondary);
+}
+
+.delivery-option__label {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.delivery-option__price {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 .purchase-part {
   background-color: var(--color-primary);
-  border-radius: 1.6rem;
+  border-radius: var(--radius-lg);
   padding: 2.4rem;
-  /* max-width: 450px; */
-  margin-top: 2rem;
 }
+
 .purchase-info__header {
   font-size: 2.4rem;
   font-weight: 500;
-  border-bottom: 1px solid #e6e6e6;
+  border-bottom: 1px solid var(--color-border-2);
   padding-bottom: 2.5rem;
   margin-bottom: 1.5rem;
 }
@@ -219,90 +349,170 @@ input.check-icon {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #e6e6e6;
+  border-bottom: 1px solid var(--color-border-2);
   padding: 1rem 0;
   gap: 1rem;
+  min-width: 0;
 }
 
 .product-img {
   background-color: var(--color-white);
   display: flex;
   justify-content: center;
-  border-radius: 1.2rem;
+  align-items: center;
+  border-radius: var(--radius-md);
   padding: 1rem;
-  width: 120px;
-  height: 120px;
+  width: clamp(7rem, 22vw, 12rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
 }
 
+/* عرض ثابت 26rem بود و ستون را می‌ترکاند */
 .purchase-item-container .product-info {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
-  width: 26rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.product-info__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-width: 0;
 }
 
 .purchase-item-title {
   font-size: 1.4rem;
   font-weight: 700;
-  margin-bottom:;
+  min-width: 0;
+}
+
+.purchase-item-title__fa {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--color-text-2);
 }
 
 .purchase-item-volume {
   font-size: 1.6rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.purchase-item-volume__unit {
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--color-text-2);
 }
 
 .product-quantity-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  min-width: 0;
 }
 
 .product-price {
   font-size: 1.8rem;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.product-price__unit {
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--color-text-2);
+}
+
+.quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.increase-quantity-icon,
+.decrease-quantity-icon,
+.quantity-value {
+  border-radius: 50%;
+  width: 3.4rem;
+  height: 3.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  background-color: var(--color-white);
+}
+
+.increase-quantity-icon,
+.decrease-quantity-icon {
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 200ms linear,
+    color 200ms linear;
 }
 
 .increase-quantity-icon {
-  background-color: var(--color-white);
-  border-radius: 40px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.quantity-value {
-  border: 1px solid #e6e6e6;
-  border-radius: 40px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  color: var(--color-text);
 }
 
 .decrease-quantity-icon {
-  background-color: var(--color-white);
-  border-radius: 40px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  color: var(--color-secondary);
 }
 
-.purchase-summery {
+.increase-quantity-icon:hover,
+.decrease-quantity-icon:hover {
+  background-color: var(--color-secondary-light);
+  color: var(--color-secondary);
+}
+
+.increase-quantity-icon svg,
+.decrease-quantity-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.quantity-value {
+  border: 1px solid var(--color-border-2);
+  font-size: 1.3rem;
+}
+
+.purchase-summary {
   background-color: var(--color-white);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 1.6rem;
   margin: 1rem 0;
 }
 
 .purchase__detail {
-  border-bottom: 1px solid #ebebeb;
+  border-bottom: 1px solid var(--color-border);
   padding-bottom: 1rem;
+}
+
+.label {
+  font-size: 1.3rem;
+}
+
+.amount {
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.amount__unit {
+  font-size: 1.2rem;
+}
+
+.total-price-label {
+  font-weight: 600;
+  font-size: 1.3rem;
 }
 
 .purchase-summary-row {
@@ -324,9 +534,10 @@ input.check-icon {
   align-items: center;
   margin-top: 1rem;
 }
-.total-price-amount{
+.total-price-amount {
   font-size: 2rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .purchase-gate {
@@ -335,66 +546,109 @@ input.check-icon {
   align-items: center;
   background-color: var(--color-white);
   padding: 1.6rem 1.2rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   margin-top: 2rem;
+  min-width: 0;
 }
 .purchase-gate-icon {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: rgba(235, 184, 17, 0.25);
-  border-radius: 1.1rem;
+  background-color: var(--color-gateway);
+  border-radius: var(--radius-md);
   padding: 1rem;
   margin-left: 1rem;
+  flex-shrink: 0;
+}
+
+.purchase-gate-icon svg {
+  width: 2.4rem;
+  height: 2.4rem;
 }
 
 .purchase-gate-text {
   font-size: 1.2rem;
   font-weight: 400;
+  min-width: 0;
 }
 
-.purchase-button {
+.purchase-gate-text__name {
+  font-weight: 700;
 }
+
 .btn {
   background-color: var(--color-secondary);
   color: var(--color-white);
   width: 100%;
-  border-radius: 44px;
-  height: 48px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  height: 4.8rem;
+  font: inherit;
   font-size: 1.6rem;
   font-weight: 600;
   margin-top: 2rem;
   cursor: pointer;
+  transition:
+    background-color 200ms linear,
+    transform 50ms linear;
 }
 
-@media screen and (min-width: 768px) {
-  .user-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
+.btn:hover {
+  background-color: var(--color-secondary-dark);
+}
 
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ---- 560px: ردیف‌های فرم و گزینه‌های ارسال دو ستونه می‌شوند ---- */
+@media screen and (min-width: 560px) {
+  .user-info,
   .delivery-address {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
   }
 
+  /* نشانی پستی تمام‌عرض می‌ماند */
+  .delivery-address__full {
+    grid-column: 1 / -1;
+  }
+
   .delivery-method {
-    display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+  }
+
+  body {
+    padding: 2rem;
   }
 }
 
-@media screen and (min-width: 1024px) {
+/* ---- 992px: چیدمان دو ستونه — فرم سمت راست، خلاصه‌ی چسبان سمت چپ ---- */
+@media screen and (min-width: 992px) {
   .container {
-    display: grid;
-    grid-template-columns: 7fr 3fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    align-items: start;
     gap: 2rem;
   }
+
   .purchase-part {
     grid-column: 2 / 3;
     grid-row: 1 / 3;
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+/* ---- 1200px: ستون کناری پهن‌تر ---- */
+@media screen and (min-width: 1200px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr) 44rem;
+    gap: 2.8rem;
+    padding: 3.2rem;
+  }
+
+  .product-img {
+    width: 11rem;
   }
 }
